@@ -1,0 +1,19 @@
+,before (raw),after (clean)
+student-year rows,364,346
+missing predictor cells (after = left NULL for training-fold imputation),19,17
+non-numeric text in numeric fields (student-year),10,0
+missing/malformed student IDs,3,0
+IDs needing trim/zero-strip,3,0
+duplicate student-year keys (extra rows),4,0
+non-standard academic-year text,4,0
+non-standard programme text,5,0
+non-standard labels,5,0
+"semester/attendance values outside [0,100]",3,0
+passed+failed != registered,1,0
+module rows,1083,1039
+"CAT outside [0,40]",1,0
+"exam outside [0,60]",1,0
+missing/non-numeric module marks,11,0
+final != CAT + exam,17,0
+orphan/malformed module student IDs,11,0
+duplicate module attempt keys,3,0

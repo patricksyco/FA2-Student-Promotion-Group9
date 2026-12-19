@@ -1,0 +1,149 @@
+{
+  "model_name": "student_promotion_advisory",
+  "model_version": "1.0.0",
+  "algorithm": "ExtraTrees",
+  "hyperparameters": {
+    "clf__max_depth": 3,
+    "clf__min_samples_leaf": 1
+  },
+  "trained_on": "student_promotion_lo2_lab.student_year_clean (supplied synthetic dataset, cleaned)",
+  "evaluation_date": "2026-12-19T13:03:41",
+  "split": "temporal + grouped: 2024/2025 always train; 25% of 2025/2026 students held out (stratified)",
+  "n_train": 263,
+  "n_test": 83,
+  "cv": "StratifiedGroupKFold(5) on training set, scoring macro-F1",
+  "cv_comparison": [
+    {
+      "model": "Baseline_MostFrequent",
+      "best_params": "-",
+      "cv_macro_f1": 0.3044,
+      "cv_macro_f1_std": 0.0016,
+      "train_macro_f1": 0.3044,
+      "cv_balanced_acc": 0.3333,
+      "cv_accuracy": 0.8403
+    },
+    {
+      "model": "Baseline_Stratified",
+      "best_params": "-",
+      "cv_macro_f1": 0.2968,
+      "cv_macro_f1_std": 0.0403,
+      "train_macro_f1": 0.3153,
+      "cv_balanced_acc": 0.2924,
+      "cv_accuracy": 0.7072
+    },
+    {
+      "model": "LogisticRegression",
+      "best_params": "{'C': 0.01}",
+      "cv_macro_f1": 0.8125,
+      "cv_macro_f1_std": 0.059,
+      "train_macro_f1": 0.8639,
+      "cv_balanced_acc": 0.826,
+      "cv_accuracy": 0.9278
+    },
+    {
+      "model": "RandomForest",
+      "best_params": "{'max_depth': 5, 'min_samples_leaf': 1}",
+      "cv_macro_f1": 0.9347,
+      "cv_macro_f1_std": 0.036,
+      "train_macro_f1": 1.0,
+      "cv_balanced_acc": 0.917,
+      "cv_accuracy": 0.9771
+    },
+    {
+      "model": "ExtraTrees",
+      "best_params": "{'max_depth': 3, 'min_samples_leaf': 1}",
+      "cv_macro_f1": 0.9496,
+      "cv_macro_f1_std": 0.0437,
+      "train_macro_f1": 0.9574,
+      "cv_balanced_acc": 0.92,
+      "cv_accuracy": 0.9847
+    },
+    {
+      "model": "HistGradientBoosting",
+      "best_params": "{'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3, 'min_samples_leaf': 5}",
+      "cv_macro_f1": 0.9496,
+      "cv_macro_f1_std": 0.0437,
+      "train_macro_f1": 1.0,
+      "cv_balanced_acc": 0.92,
+      "cv_accuracy": 0.9847
+    },
+    {
+      "model": "SVM_RBF",
+      "best_params": "{'C': 1, 'gamma': 0.01}",
+      "cv_macro_f1": 0.9196,
+      "cv_macro_f1_std": 0.0499,
+      "train_macro_f1": 0.9574,
+      "cv_balanced_acc": 0.89,
+      "cv_accuracy": 0.9771
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.9639,
+    "balanced_accuracy": 0.8841,
+    "macro_f1": 0.9019,
+    "confusion_matrix": [
+      [
+        68,
+        1,
+        0
+      ],
+      [
+        2,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        8
+      ]
+    ],
+    "support": {
+      "PROMOTED": 69,
+      "REPEAT": 6,
+      "REVIEW": 8
+    }
+  },
+  "per_class": {
+    "PROMOTED": {
+      "precision": 0.9714,
+      "recall": 0.9855,
+      "f1-score": 0.9784
+    },
+    "REPEAT": {
+      "precision": 0.8,
+      "recall": 0.6667,
+      "f1-score": 0.7273
+    },
+    "REVIEW": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0
+    }
+  },
+  "advisory_notice": "Scores are model outputs, not calibrated probabilities nor academic decisions. Registrar confirmation and Administrator approval are mandatory.",
+  "metadata_schema": 1,
+  "artifact": "promotion_pipeline.joblib",
+  "sha256": "361f68b35d6582911d6896083710492d2499bc661e54a952812196c3b68e2869",
+  "sklearn_version": "1.9.1",
+  "feature_schema": [
+    "programme",
+    "level",
+    "semester_1_avg",
+    "semester_2_avg",
+    "attendance",
+    "registered_modules",
+    "passed_modules",
+    "failed_modules",
+    "registered_credits",
+    "earned_credits",
+    "core_modules_failed",
+    "reassessment_modules",
+    "previous_repeats"
+  ],
+  "classes": [
+    "PROMOTED",
+    "REPEAT",
+    "REVIEW"
+  ]
+}

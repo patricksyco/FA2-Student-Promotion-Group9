@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Year summary{% endblock %}
+{% block content %}
+<section class="card narrow"><h1>Validated year summary - {{ st.student_no }}</h1>
+<p>{{ st.full_name }} | {{ st.programme }} | Level {{ st.level }} | {{ st.academic_year }}</p>
+<form method="post">{{ csrf() }}
+<label for="att">Attendance % (0-100, from the official attendance register)</label>
+<input id="att" name="attendance" type="number" step="0.01" min="0" max="100" required value="{{ cur.attendance if cur else '' }}">
+<label for="ra">Reassessment modules (count)</label><input id="ra" name="reassessment_modules" type="number" min="0" step="1" required value="{{ cur.reassessment_modules if cur else '' }}">
+<label for="pr">Previous repeats (count)</label><input id="pr" name="previous_repeats" type="number" min="0" step="1" required value="{{ cur.previous_repeats if cur else '' }}">
+<label for="ev">Verification evidence (source document / reference)</label><input id="ev" name="evidence_note" required minlength="5" maxlength="255" value="{{ cur.evidence_note if cur else '' }}">
+<button class="btn">Save validated summary</button></form>
+<p class="note">Semester averages, module counts and credits are computed from HoD-forwarded marks; they are never typed in.
+Changing this summary marks earlier un-approved predictions as STALE.</p></section>
+{% endblock %}

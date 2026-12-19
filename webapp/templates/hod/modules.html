@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Modules{% endblock %}
+{% block content %}
+<h1>Departmental modules and lecturer assignment</h1>
+<section class="card"><h2>Create module</h2>
+<form method="post" action="{{ url_for('hod.create_module') }}" class="formgrid">{{ csrf() }}
+<div><label for="code">Code</label><input id="code" name="code" required pattern="[A-Za-z]{3,6}[0-9]{3}[A-Za-z0-9]{0,3}" placeholder="ITLDB701"></div>
+<div><label for="title">Title</label><input id="title" name="title" required maxlength="100"></div>
+<div><label for="credits">Credits</label><input id="credits" name="credits" type="number" min="1" max="60" value="15" required></div>
+<div><label for="level">Level</label><select id="level" name="level">{% for l in [5,6,7] %}<option {{ 'selected' if l==6 }}>{{ l }}</option>{% endfor %}</select></div>
+<div><label for="ay">Academic year</label><input id="ay" name="academic_year" value="2025/2026" required pattern="[0-9]{4}/[0-9]{4}"></div>
+<div><label for="sem">Semester</label><select id="sem" name="semester"><option>1</option><option>2</option></select></div>
+<div><label for="prog">Programme</label><select id="prog" name="programme_id" required>{% for p in progs %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div>
+<div><label for="lec">Assigned lecturer</label><select id="lec" name="lecturer_id" required>{% for l in lecturers %}<option value="{{ l.id }}">{{ l.full_name }}</option>{% endfor %}</select></div>
+<div class="checks"><label><input type="checkbox" name="is_core" checked> Core module</label><label><input type="checkbox" name="is_compulsory" checked> Compulsory (approved curriculum)</label></div>
+<div><button class="btn">Create module</button></div></form></section>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Code</th><th>Title</th><th>Programme</th><th>Level</th><th>Year</th><th>Sem.</th><th>Credits</th><th>Core/Comp.</th><th>Lecturer</th><th>Registered</th><th></th></tr></thead><tbody>
+{% for m in mods %}<tr><td>{{ m.code }}</td><td>{{ m.title }}</td><td>{{ m.programme }}</td><td>{{ m.level }}</td><td>{{ m.academic_year }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td>
+<td>{{ 'core' if m.is_core else '-' }} / {{ 'yes' if m.is_compulsory else 'no' }}</td><td>{{ m.lecturer }}</td><td>{{ m.registered }}</td>
+<td><a class="btn small ghost" href="{{ url_for('hod.edit_module', mid=m.id) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="11">No modules yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

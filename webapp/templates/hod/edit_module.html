@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Edit module{% endblock %}
+{% block content %}
+<section class="card narrow"><h1>Edit {{ mod.code }}</h1>
+<form method="post">{{ csrf() }}
+<label for="title">Title</label><input id="title" name="title" value="{{ mod.title }}" required>
+<label for="credits">Credits</label><input id="credits" name="credits" type="number" min="1" max="60" value="{{ mod.credits }}" required>
+<label for="level">Level</label><select id="level" name="level">{% for l in [5,6,7] %}<option {{ 'selected' if l==mod.level }}>{{ l }}</option>{% endfor %}</select>
+<label for="ay">Academic year</label><input id="ay" name="academic_year" value="{{ mod.academic_year }}" required>
+<label for="sem">Semester</label><select id="sem" name="semester">{% for s in [1,2] %}<option {{ 'selected' if s==mod.semester }}>{{ s }}</option>{% endfor %}</select>
+<label for="prog">Programme</label><select id="prog" name="programme_id">{% for p in progs %}<option value="{{ p.id }}" {{ 'selected' if p.id==mod.programme_id }}>{{ p.name }}</option>{% endfor %}</select>
+<label for="lec">Assigned lecturer</label><select id="lec" name="lecturer_id">{% for l in lecturers %}<option value="{{ l.id }}" {{ 'selected' if l.id==mod.lecturer_id }}>{{ l.full_name }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="is_core" {{ 'checked' if mod.is_core }}> Core module</label>
+<label><input type="checkbox" name="is_compulsory" {{ 'checked' if mod.is_compulsory }}> Compulsory</label>
+<button class="btn">Save</button></form></section>
+{% endblock %}

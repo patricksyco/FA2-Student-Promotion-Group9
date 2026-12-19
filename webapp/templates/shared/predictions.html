@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, badge %}{% block title %}Run predictions{% endblock %}
+{% block content %}
+<h1>Run advisory predictions (single or batch)</h1>
+<p class="note">Only students with a complete registered curriculum, HoD-forwarded CAT and SA marks for every registered module and a
+Registrar-validated year summary are eligible. Others are skipped with the reason - missing official values are never imputed.</p>
+{% if outcomes %}<section class="card"><h2>Batch result</h2><div class="tablewrap"><table><thead><tr><th>Student</th><th>Result</th><th>Detail</th></tr></thead><tbody>
+{% for o in outcomes %}<tr class="{{ 'okrow' if o.ok else 'warnrow' }}"><td>{{ o.student_no }}</td><td>{{ 'SUCCESS' if o.ok else 'SKIPPED / NOT_SCORED' }}</td>
+<td>{{ o.message }}{% if o.prediction_id %} - <a href="{{ url_for('shared.prediction_detail', pid=o.prediction_id) }}">prediction #{{ o.prediction_id }}</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+<form method="post" class="card">{{ csrf() }}
+<div class="row"><button class="btn" {{ 'disabled' if not model_status.ready }}>Run for selected students</button>
+<button type="button" class="btn ghost small" data-select-all="student_ids">Select all eligible</button></div>
+<div class="tablewrap"><table><thead><tr><th>Select</th><th>Student</th><th>Programme / level / year</th><th>Last prediction</th><th>Decision</th><th>Eligibility</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><input type="checkbox" name="student_ids" value="{{ r.id }}" id="s{{ r.id }}" {{ 'data-eligible=1' if r.eligible }} aria-label="select {{ r.student_no }}"></td>
+<td><label for="s{{ r.id }}">{{ r.student_no }}</label><br><small>{{ r.full_name }}</small></td><td>{{ r.programme }} / L{{ r.level }} / {{ r.academic_year }}</td>
+<td>{{ badge(r.last_prediction_status) if r.last_prediction_status else '-' }}</td><td>{{ r.decision or '-' }}</td>
+<td>{% if r.eligible %}<span class="badge b-forwarded">ELIGIBLE</span>{% elif r.issues %}<ul class="issues">{% for i in r.issues %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<small>not re-runnable (active prediction or decision)</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></form>
+<section class="card"><h2>Recent predictions</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Student</th><th>Advisory label</th><th>Status</th><th>Model</th><th>Run by</th><th>When</th></tr></thead><tbody>
+{% for p in preds %}<tr><td><a href="{{ url_for('shared.prediction_detail', pid=p.id) }}">{{ p.id }}</a></td><td>{{ p.student_no }}</td><td>{{ p.predicted_label }}</td>
+<td>{{ badge(p.status) }}{% if p.stale_reason %}<br><small>{{ p.stale_reason }}</small>{% endif %}</td><td>{{ p.model_algorithm }} v{{ p.model_version }}</td><td>{{ p.run_by_name }}</td><td>{{ p.run_at }}</td></tr>
+{% else %}<tr><td colspan="7">No predictions yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

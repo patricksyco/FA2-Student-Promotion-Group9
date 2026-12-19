@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Rosters{% endblock %}
+{% block content %}
+<h1>Module registration rosters</h1>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Module</th><th>Programme</th><th>Level</th><th>Year</th><th>Sem.</th><th>Credits</th><th>Core / compulsory</th><th>Lecturer</th><th>Registered</th></tr></thead><tbody>
+{% for m in mods %}<tr class="{{ 'okrow' if m.id == mid }}"><td><a href="{{ url_for('registrar.rosters', module_id=m.id) }}">{{ m.code }}</a><br><small>{{ m.title }}</small></td><td>{{ m.programme }}</td><td>{{ m.level }}</td><td>{{ m.academic_year }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td>
+<td>{{ 'core' if m.is_core else '-' }} / {{ 'compulsory' if m.is_compulsory else 'elective' }}</td><td>{{ m.lecturer }}</td><td>{{ m.registered }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% if mid %}<section class="card"><h2>Roster</h2><div class="tablewrap"><table><thead><tr><th>Student</th><th>Registered</th><th>Mark status</th><th>Final (forwarded only)</th></tr></thead><tbody>
+{% for r in roster %}<tr><td>{{ r.student_no }} {{ r.full_name }}</td><td>{{ r.registered_at }}</td><td>{{ badge(r.status) }}</td><td>{{ r.final_score if r.status == 'FORWARDED' else '-' }}</td></tr>
+{% else %}<tr><td colspan="4">No registrations.</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

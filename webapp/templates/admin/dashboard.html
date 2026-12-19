@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import stat %}{% block title %}Administrator{% endblock %}
+{% block content %}
+<h1>System Administrator dashboard</h1>
+<div class="stats">
+  {{ stat("Active users", stats.active_users, url_for('admin.users')) }}
+  {{ stat("HoD-forwarded marks", stats.forwarded_marks, url_for('shared.forwarded')) }}
+  {{ stat("Registrar-confirmed, awaiting approval", stats.awaiting_approval, url_for('admin.approvals')) }}
+  {{ stat("Published decisions", stats.published, url_for('admin.approvals')) }}
+  {{ stat("Blocked access attempts", stats.denied_attempts, url_for('admin.audit_logs', action='ACCESS_DENIED')) }}
+</div>
+<section class="card"><h2>Recent audit events</h2>
+<div class="tablewrap"><table><thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Entity</th></tr></thead><tbody>
+{% for a in recent %}<tr><td>{{ a.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ a.username or '-' }}</td><td>{{ a.role or '-' }}</td><td>{{ a.action }}</td><td>{{ a.entity or '' }} {{ a.entity_id or '' }}</td></tr>{% endfor %}
+</tbody></table></div><p><a href="{{ url_for('admin.audit_logs') }}">Full audit log &raquo;</a></p></section>
+{% endblock %}

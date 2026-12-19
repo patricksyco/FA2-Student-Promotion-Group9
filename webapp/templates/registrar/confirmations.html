@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, badge %}{% block title %}Confirm predictions{% endblock %}
+{% block content %}
+<h1>Confirm or return advisory predictions</h1>
+<p class="note">Check the official regulations and the forwarded marks, then confirm with verification evidence or return with a reason.
+Confirmation is recorded with your identity and time. Confirming does <strong>not</strong> publish anything - the Administrator must approve.</p>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>#</th><th>Student</th><th>Advisory label</th><th>Scores P / Rp / Rv</th><th>Run by</th><th>Status</th><th>Your review</th></tr></thead><tbody>
+{% for p in rows %}<tr><td><a href="{{ url_for('shared.prediction_detail', pid=p.id) }}">{{ p.id }}</a></td><td>{{ p.student_no }}<br><small>{{ p.full_name }}</small></td><td><strong>{{ p.predicted_label }}</strong></td>
+<td>{{ '%.2f'|format(p.score_promoted) }} / {{ '%.2f'|format(p.score_repeat) }} / {{ '%.2f'|format(p.score_review) }}</td><td>{{ p.run_by_name }} <small>({{ p.run_by_role }})</small></td><td>{{ badge(p.status) }}</td>
+<td>{% if p.status == 'PENDING_CONFIRMATION' %}<form method="post" action="{{ url_for('registrar.confirm', pid=p.id) }}" class="stack">{{ csrf() }}
+<label for="n{{ p.id }}">Verification evidence / reason</label><textarea id="n{{ p.id }}" name="note" rows="2" minlength="10" required></textarea>
+<div class="row"><button class="btn small" name="action" value="confirm">Confirm</button><button class="btn small ghost" name="action" value="return">Return</button></div></form>
+{% else %}<small>Returned - correct the source data and re-run the prediction.</small>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Nothing to confirm.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

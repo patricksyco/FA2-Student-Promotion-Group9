@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import stat %}{% block title %}Head of Department{% endblock %}
+{% block content %}
+<h1>Head of Department - {{ current_user.department_name }}</h1>
+<div class="stats">
+{{ stat("Departmental modules", stats.modules, url_for('hod.modules')) }}
+{{ stat("Submitted marks to verify", stats.to_verify, url_for('hod.review')) }}
+{{ stat("Forwarded to Registrar + Admin", stats.forwarded, url_for('hod.review', status='FORWARDED')) }}
+{{ stat("Returned for correction", stats.returned, url_for('hod.review', status='RETURNED')) }}
+</div>
+<section class="card"><p>You create the department's modules and assign lecturers, verify submitted CAT/SA marks against the
+official mark sheets, then forward them to <strong>both</strong> the Registrar and the Administrator, or return them with a reason.
+You do not approve predictions.</p></section>
+{% endblock %}

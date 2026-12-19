@@ -1,0 +1,13 @@
+# secrets and local state - never commit
+.env
+instance/
+logs/
+# environment / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# assignment brief (lecturer material, not redistributed)
+Student_Promotion_FINAL_Assignment_2026_2027.pdf

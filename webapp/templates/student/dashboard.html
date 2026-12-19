@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}My results{% endblock %}
+{% block content %}
+<h1>My results - {{ st.student_no }}</h1>
+<p>{{ st.programme }} | Level {{ st.level }} | {{ st.academic_year }}</p>
+{% if decision %}
+<section class="card"><h2>Published promotion status</h2>
+<p class="outcome">{{ decision.official_outcome }}</p>
+<p>Approved and published on {{ decision.approved_at }}. If you believe there is an error you may request a review through the
+Registrar's appeal and correction procedure.</p></section>
+<section class="card"><h2>Verified module marks</h2><div class="tablewrap"><table><thead><tr><th>Module</th><th>Semester</th><th>Credits</th><th>CAT /40</th><th>SA /60</th><th>Final /100</th></tr></thead><tbody>
+{% for m in marks %}<tr><td>{{ m.code }} - {{ m.title }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td><td>{{ m.cat_score }}</td><td>{{ m.exam_score }}</td><td><strong>{{ m.final_score }}</strong></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% else %}
+<section class="card holding" role="status"><h2>Results not yet published</h2>
+<p>Your marks and promotion status will appear here only after they have been verified, confirmed by the Registrar and
+approved by the Administrator. No provisional marks or recommendations are shown before then.</p></section>
+{% endif %}
+<section class="card"><h2>My module registrations</h2><div class="tablewrap"><table><thead><tr><th>Module</th><th>Semester</th><th>Credits</th><th>Registered on</th></tr></thead><tbody>
+{% for r in regs %}<tr><td>{{ r.code }} - {{ r.title }}</td><td>{{ r.semester }}</td><td>{{ r.credits }}</td><td>{{ r.registered_at }}</td></tr>
+{% else %}<tr><td colspan="4">You have not registered for any module yet. <a href="{{ url_for('student.modules') }}">Register now</a>.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

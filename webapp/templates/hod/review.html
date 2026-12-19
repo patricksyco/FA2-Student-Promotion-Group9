@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, badge %}{% block title %}Verify marks{% endblock %}
+{% block content %}
+<h1>Verify lecturer-submitted marks</h1>
+<nav class="tabs" aria-label="Status filter">{% for s in ['SUBMITTED','FORWARDED','RETURNED','DRAFT'] %}<a class="{{ 'active' if s==status }}" href="{{ url_for('hod.review', status=s) }}">{{ s }}</a>{% endfor %}</nav>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Student</th><th>Module</th><th>Lecturer</th><th>CAT /40</th><th>SA /60</th><th>Final</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.student_no }}<br><small>{{ r.full_name }}</small></td><td>{{ r.code }}<br><small>{{ r.title }}</small></td><td>{{ r.lecturer }}</td>
+<td>{{ r.cat_score if r.cat_score is not none else '-' }}</td><td>{{ r.exam_score if r.exam_score is not none else '-' }}</td><td>{{ r.final_score if r.final_score is not none else '-' }}</td>
+<td>{{ badge(r.status) }}{% if r.return_reason %}<br><small>{{ r.return_reason }}</small>{% endif %}{% if r.forwarded_at %}<br><small>forwarded {{ r.forwarded_at }}</small>{% endif %}</td>
+<td>{% if r.status == 'SUBMITTED' %}
+<form method="post" action="{{ url_for('hod.forward', rid=r.id) }}">{{ csrf() }}<button class="btn small">Verify &amp; forward to Registrar + Admin</button></form>{% endif %}
+{% if r.status in ('SUBMITTED','FORWARDED') %}
+<form method="post" action="{{ url_for('hod.return_marks', rid=r.id) }}" class="stack">{{ csrf() }}<label for="rr{{ r.id }}">Return reason</label>
+<input id="rr{{ r.id }}" name="reason" required minlength="5"><button class="btn small ghost">Return to lecturer</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8">No {{ status }} marks in your department.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My modules{% endblock %}
+{% block content %}
+<h1>My assigned modules</h1>
+<p class="note">Modules are created and assigned by your Head of Department. You can only see students registered in each module.</p>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Module</th><th>Programme</th><th>Level</th><th>Year</th><th>Sem.</th><th>Registered</th><th>Draft/returned</th><th>Submitted/forwarded</th><th></th></tr></thead><tbody>
+{% for m in mods %}<tr><td>{{ m.code }}<br><small>{{ m.title }}</small></td><td>{{ m.programme }}</td><td>{{ m.level }}</td><td>{{ m.academic_year }}</td><td>{{ m.semester }}</td><td>{{ m.registered }}</td><td>{{ m.open_marks }}</td><td>{{ m.sent_marks }}</td>
+<td><a class="btn small" href="{{ url_for('lecturer.module', mid=m.id) }}">Enter marks</a></td></tr>
+{% else %}<tr><td colspan="9">No modules assigned to you yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

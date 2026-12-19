@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Bachelors\Data Mining\FAs\FA2\.venv\Scripts\python.exe
+rootdir: D:\Bachelors\Data Mining\FAs\FA2
+plugins: platformdirs-4.16.0
+collecting ... collected 19 items
+
+tests/test_acceptance.py::test_two_distinct_databases_and_restricted_app_account PASSED [  5%]
+tests/test_acceptance.py::test_passwords_are_hashed PASSED               [ 10%]
+tests/test_acceptance.py::test_login_logout_and_bad_password PASSED      [ 15%]
+tests/test_acceptance.py::test_lockout_after_repeated_failures PASSED    [ 21%]
+tests/test_acceptance.py::test_csrf_is_enforced PASSED                   [ 26%]
+tests/test_acceptance.py::test_security_headers PASSED                   [ 31%]
+tests/test_acceptance.py::test_role_isolation_returns_403[admin] PASSED  [ 36%]
+tests/test_acceptance.py::test_role_isolation_returns_403[registrar] PASSED [ 42%]
+tests/test_acceptance.py::test_role_isolation_returns_403[hod_ict] PASSED [ 47%]
+tests/test_acceptance.py::test_role_isolation_returns_403[lect_ict1] PASSED [ 52%]
+tests/test_acceptance.py::test_role_isolation_returns_403[stu90001] PASSED [ 57%]
+tests/test_acceptance.py::test_lecturer_cannot_create_modules PASSED     [ 63%]
+tests/test_acceptance.py::test_admin_creates_and_deactivates_user PASSED [ 68%]
+tests/test_acceptance.py::test_end_to_end_workflow PASSED                [ 73%]
+tests/test_acceptance.py::test_batch_prediction_reports_each_student PASSED [ 78%]
+tests/test_acceptance.py::test_registration_change_invalidates_prediction PASSED [ 84%]
+tests/test_acceptance.py::test_missing_model_blocks_prediction PASSED    [ 89%]
+tests/test_acceptance.py::test_model_artifact_validation PASSED          [ 94%]
+tests/test_acceptance.py::test_invalid_inputs_not_scored_and_finite_outputs PASSED [100%]
+
+- generated xml file: D:\Bachelors\Data Mining\FAs\FA2\evidence\test_results.xml -
+============================= 19 passed in 35.13s =============================

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import pager with context %}{% block title %}Forwarded marks{% endblock %}
+{% block content %}
+<h1>HoD-forwarded marks (verified)</h1>
+<form method="get" class="card inline"><label for="q">Student number, name or module</label><input id="q" name="q" value="{{ q }}"><button class="btn small">Search</button></form>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Student</th><th>Module</th><th>Sem.</th><th>Credits</th><th>CAT /40</th><th>SA /60</th><th>Final /100</th><th>Department</th><th>Forwarded by</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.student_no }}<br><small>{{ r.full_name }}</small></td><td>{{ r.code }}<br><small>{{ r.title }}</small></td><td>{{ r.semester }}</td><td>{{ r.credits }}</td>
+<td>{{ r.cat_score }}</td><td>{{ r.exam_score }}</td><td><strong>{{ r.final_score }}</strong></td><td>{{ r.department }}</td><td>{{ r.forwarded_by }}<br><small>{{ r.forwarded_at }}</small></td></tr>
+{% else %}<tr><td colspan="9">No forwarded marks.</td></tr>{% endfor %}</tbody></table></div>{{ pager(pg, 'shared.forwarded') }}</section>
+{% endblock %}

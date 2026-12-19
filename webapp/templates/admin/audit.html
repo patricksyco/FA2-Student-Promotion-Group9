@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import pager with context %}{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<form method="get" class="card inline"><label for="action">Action</label><select id="action" name="action"><option value="">All</option>
+{% for a in actions %}<option {{ 'selected' if a==action }}>{{ a }}</option>{% endfor %}</select>
+<label for="user">User</label><input id="user" name="user" value="{{ user }}"><button class="btn small">Filter</button></form>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>#</th><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a.id }}</td><td>{{ a.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ a.username or '-' }}</td><td>{{ a.role or '-' }}</td>
+<td><strong>{{ a.action }}</strong></td><td>{{ a.entity or '' }} {{ a.entity_id or '' }}</td><td class="details">{{ a.details or '' }}</td><td>{{ a.ip_address or '' }}</td></tr>{% endfor %}
+</tbody></table></div>{{ pager(pg, 'admin.audit_logs') }}</section>
+{% endblock %}

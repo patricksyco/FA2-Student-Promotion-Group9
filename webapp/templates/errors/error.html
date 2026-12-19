@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ code }} {{ title }}{% endblock %}
+{% block content %}<section class="card narrow"><h1>{{ code }} - {{ title }}</h1><p>{{ message }}</p>
+<p><a class="btn" href="{{ url_for('main.index') if current_user else url_for('auth.login') }}">Back to my dashboard</a></p></section>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Model monitoring{% endblock %}
+{% block content %}
+<h1>Model monitoring</h1>
+<section class="card"><h2>Loaded artifact</h2>
+{% if status.ready %}
+<dl class="kv"><dt>Algorithm</dt><dd>{{ meta.algorithm }}</dd><dt>Version</dt><dd>{{ meta.model_version }}</dd>
+<dt>Evaluated</dt><dd>{{ meta.evaluation_date }}</dd><dt>SHA-256</dt><dd><code>{{ meta.sha256 }}</code></dd>
+<dt>Hold-out macro-F1</dt><dd>{{ meta.test_metrics.macro_f1 }}</dd><dt>Balanced accuracy</dt><dd>{{ meta.test_metrics.balanced_accuracy }}</dd>
+<dt>Feature schema</dt><dd>{{ meta.feature_schema|join(', ') }}</dd></dl>
+<p class="note">{{ meta.advisory_notice }}</p>
+{% else %}<p class="flash error">{{ status.message }}</p>{% endif %}</section>
+<section class="card"><h2>Input drift ({{ n }} live predictions vs training reference)</h2>
+{% if drift %}<div class="tablewrap"><table><thead><tr><th>Feature</th><th>Training mean</th><th>Live mean</th><th>Shift (SD)</th><th>Flag</th></tr></thead><tbody>
+{% for d in drift %}<tr class="{{ 'warnrow' if d.flag }}"><td>{{ d.feature }}</td><td>{{ '%.2f'|format(d.train_mean) }}</td><td>{{ '%.2f'|format(d.live_mean) }}</td><td>{{ '%.2f'|format(d.shift_sd) }}</td><td>{{ 'DRIFT' if d.flag else 'ok' }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>Predicted-label mix (live): {% for k, v in dist.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %} |
+training mix: {% for k, v in ref.label_distribution.items() %}{{ k }} {{ '%.0f'|format(v*100) }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>
+<p class="note">Shifts above 0.5 SD are flagged. Note: deployment curricula with fewer than 10 modules legitimately shift count features;
+ratio features (pass rate, credit completion) are the more comparable signals. Drift triggers the documented offline retraining procedure; the web app never trains.</p>
+{% else %}<p class="muted">No predictions yet.</p>{% endif %}</section>
+{% endblock %}

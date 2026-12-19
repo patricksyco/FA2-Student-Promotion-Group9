@@ -1,0 +1,45 @@
+raw_id,student_id,academic_year,module_code,module_name,attempt_number,cat_score,exam_score,final_score,credits,module_result,assessment_date,lecturer_code,source_system,quarantine_reasons
+1,26RP00001,2025/2026,ITLML801,Machine Learning,1.0,,28.6,60.1,12.0,PASS,2026-06-24,LEC01,SIS,missing_cat_score
+2,26RP00001,2025/2026,ITLMA701,Mobile Application Development,1.0,20.1,,53.1,12.0,PASS,2026-06-24,LEC02,LMS,missing_exam_score
+3,26RP00001,2025/2026,ITLDB701,Database Management,1.0,19.6,35.0,,12.0,PASS,2026-06-25,LEC03,SIS,missing_final_score
+4,26RP00002,2025/2026,ITLML801,Machine Learning,1.0,45.0,44.3,73.0,12.0,PASS,2026-06-24,LEC01,SIS,out_of_range_cat_score;final_ne_cat_plus_exam
+5,26RP00002,2025/2026,ITLMA701,Mobile Application Development,1.0,34.1,65.0,85.8,12.0,PASS,2026-06-04,LEC02,SIS,out_of_range_exam_score;final_ne_cat_plus_exam
+6,26RP00002,2025/2026,ITLDB701,Database Management,1.0,18.8,50.5,-5.0,12.0,PASS,2026-06-09,LEC03,LMS,out_of_range_final_score
+7,26RP00003,2025/2026,ITLML801,Machine Learning,1.0,19.6,56.3,102.0,12.0,PASS,2026-06-14,LEC01,SIS,out_of_range_final_score
+8,26RP00003,2025/2026,ITLMA701,Mobile Application Development,1.0,36.2,26.3,65.5,12.0,PASS,2026-06-17,LEC02,LMS,final_ne_cat_plus_exam
+9,26RP00003,2025/2026,ITLDB701,Database Management,1.0,30.0,38.7,72.5,12.0,PASS,2026-06-23,LEC03,LMS,final_ne_cat_plus_exam
+12,26RP00004,2025/2026,ITLDB701,Database Management,1.0,29.1,31.4,60.5,12.0,FAIL,2026-06-19,LEC03,SIS,result_contradicts_score
+16,26RP00006,2025/2026,ITLML801,Machine Learning,1.0,27.7,41.4,69.1,-12.0,PASS,2026-06-01,LEC01,SIS,invalid_credits
+17,26RP00006,2025/2026,ITLMA701,Mobile Application Development,1.0,18.4,31.1,49.5,999.0,FAIL,2026-06-05,LEC02,LMS,invalid_credits
+20,,2025/2026,ITLMA701,Mobile Application Development,1.0,14.2,49.0,63.2,12.0,PASS,2026-06-12,LEC02,LMS,malformed_student_id
+21,,2025/2026,ITLDB701,Database Management,1.0,26.5,56.0,82.5,12.0,PASS,2026-06-24,LEC03,SIS,malformed_student_id
+23,26RP00008,2025/2026,ITLMA701,Mobile Application Development,0.0,16.6,43.3,59.9,12.0,PASS,2026-06-01,LEC02,SIS,invalid_attempt
+24,26RP00008,2025/2026,ITLDB701,Database Management,1.0,20.8,18.7,99.0,12.0,FAIL,2026-06-05,LEC03,SIS,final_ne_cat_plus_exam
+25,26RP00009,2025/2026,ITLML801,Machine Learning,1.0,30.1,43.1,20.0,12.0,PASS,2026-06-18,LEC01,SIS,final_ne_cat_plus_exam
+26,26RP00009,2025/2026,ITLMA701,Mobile Application Development,1.0,32.9,,89.7,12.0,PASS,2026-06-17,LEC02,LMS,missing_exam_score
+27,26RP00009,2025/2026,ITLDB701,Database Management,1.0,23.0,27.4,41.7,12.0,FAIL,2026-06-11,LEC03,LMS,final_ne_cat_plus_exam
+71,26RP00024,2025/2026,ITLMA701,Mobile Application Development,1.0,9.2,18.0,92.0,12.0,FAIL,2026-06-02,LEC02,LMS,final_ne_cat_plus_exam
+74,26RP00025,2025/2026,ITLMA701,Mobile Application Development,1.0,23.5,38.8,92.0,12.0,PASS,2026-06-14,LEC02,SIS,final_ne_cat_plus_exam
+91,26RP00031,2025/2026,ITLML801,Machine Learning,1.0,13.1,,45.2,12.0,FAIL,2026-06-03,LEC01,LMS,missing_exam_score
+96,26RP00032,2025/2026,ITLDB701,Database Management,1.0,32.4,17.2,92.0,12.0,FAIL,2026-06-16,LEC03,SIS,final_ne_cat_plus_exam
+121,26RP00041,2025/2026,ITLML801,Machine Learning,1.0,19.8,44.5,92.0,12.0,PASS,2026-06-18,LEC01,LMS,final_ne_cat_plus_exam
+154,26RP00052,2025/2026,ITLML801,Machine Learning,1.0,14.9,17.7,32.6,12.0,FAIL,2026-06-17,LEC01,LMS,orphan_student
+155,26RP00052,2025/2026,ITLMA701,Mobile Application Development,1.0,32.9,34.6,67.5,12.0,PASS,2026-06-17,LEC02,SIS,orphan_student
+156,26RP00052,2025/2026,ITLDB701,Database Management,1.0,9.1,29.3,38.4,12.0,FAIL,2026-06-17,LEC03,LMS,orphan_student
+157,26RP00053,2025/2026,ITLML801,Machine Learning,1.0,11.7,58.4,70.1,12.0,PASS,2026-06-03,LEC01,LMS,orphan_student
+158,26RP00053,2025/2026,ITLMA701,Mobile Application Development,1.0,17.1,32.2,49.3,12.0,FAIL,2026-06-23,LEC02,SIS,orphan_student
+159,26RP00053,2025/2026,ITLDB701,Database Management,1.0,27.9,36.7,64.6,12.0,PASS,2026-06-22,LEC03,SIS,orphan_student
+160,26RP00054,2025/2026,ITLML801,Machine Learning,1.0,11.3,27.3,38.6,12.0,FAIL,2026-06-09,LEC01,SIS,orphan_student
+161,26RP00054,2025/2026,ITLMA701,Mobile Application Development,1.0,13.4,32.4,45.8,12.0,FAIL,2026-06-10,LEC02,LMS,orphan_student
+162,26RP00054,2025/2026,ITLDB701,Database Management,1.0,38.4,58.1,96.5,12.0,PASS,2026-06-01,LEC03,LMS,orphan_student
+202,26RP00068,2025/2026,ITLML801,Machine Learning,1.0,34.8,18.3,92.0,12.0,PASS,2026-06-10,LEC01,LMS,final_ne_cat_plus_exam
+213,26RP00071,2025/2026,ITLDB701,Database Management,1.0,33.7,,72.3,12.0,PASS,2026-06-23,LEC03,LMS,missing_exam_score
+291,26RP00097,2025/2026,ITLDB701,Database Management,1.0,18.5,24.9,92.0,12.0,FAIL,2026-06-23,LEC03,SIS,final_ne_cat_plus_exam
+403,26RP00135,2025/2026,ITLML801,Machine Learning,1.0,11.9,35.9,92.0,12.0,FAIL,2026-06-09,LEC01,SIS,final_ne_cat_plus_exam
+421,26RP00141,2025/2026,ITLML801,Machine Learning,1.0,13.6,,43.8,12.0,FAIL,2026-06-07,LEC01,SIS,missing_exam_score
+591,26RP00197,2025/2026,ITLDB701,Database Management,1.0,23.4,,67.9,12.0,PASS,2026-06-01,LEC03,LMS,missing_exam_score
+651,26RP00217,2025/2026,ITLDB701,Database Management,1.0,14.7,42.5,92.0,12.0,PASS,2026-06-03,LEC03,SIS,final_ne_cat_plus_exam
+801,26RP00267,2024/2025,ITLDB701,Database Management,1.0,36.4,,92.0,12.0,PASS,2026-06-17,LEC03,SIS,missing_exam_score
+1081,26RP00030,2025/2026,ITLML801,Machine Learning,1.0,35.1,43.5,78.6,12.0,PASS,2026-06-02,LEC01,LMS,duplicate_attempt
+1082,26RP00031,2025/2026,ITLMA701,Mobile Application Development,1.0,21.4,54.9,7.0,12.0,PASS,2026-06-09,LEC02,LMS,final_ne_cat_plus_exam;duplicate_attempt
+1083,26RP00102,2025/2026,ITLDB701,Database Management,1.0,26.6,31.6,58.2,12.0,PASS,2026-06-10,LEC03,LMS,duplicate_attempt

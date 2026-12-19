@@ -1,0 +1,156 @@
+table,raw_id,student_id,column,raw_value,issue,action,severity
+student_year_raw,1,26RP00001,student_id, 26RP00001 ,Whitespace around identifier,Trimmed,repair
+student_year_raw,52,,student_id,nan,Missing student identifier,Quarantined (cannot link to a student),quarantine
+student_year_raw,53,,student_id,,Missing student identifier,Quarantined (cannot link to a student),quarantine
+student_year_raw,54,,student_id,26RPABC03,Malformed student identifier,Quarantined (cannot link to a student),quarantine
+student_year_raw,55,26RP00055,student_id,0026RP00055,Leading-zero identifier,Stripped leading zeros; matches roster pattern and module records,repair
+student_year_raw,363,26RP00097,student_id, 26RP00097 ,Whitespace around identifier,Trimmed,repair
+student_year_raw,39,26RP00039,academic_year,2025-26,Academic year reformatted,Normalised to 2025/2026,repair
+student_year_raw,40,26RP00040,academic_year,2025/26,Academic year reformatted,Normalised to 2025/2026,repair
+student_year_raw,41,26RP00041,academic_year,2026/2025,Academic year reversed,Normalised to 2025/2026,repair
+student_year_raw,42,26RP00042,academic_year,2025/2026 ,Academic year reformatted,Normalised to 2025/2026,repair
+student_year_raw,1,26RP00001,programme, information technology ,Programme synonym/typo/case/whitespace,Mapped to 'Information Technology',repair
+student_year_raw,23,26RP00023,programme,IT,Programme synonym/typo/case/whitespace,Mapped to 'Information Technology',repair
+student_year_raw,24,26RP00024,programme,Info Tech,Programme synonym/typo/case/whitespace,Mapped to 'Information Technology',repair
+student_year_raw,25,26RP00025,programme,Infomation Technology,Programme synonym/typo/case/whitespace,Mapped to 'Information Technology',repair
+student_year_raw,26,26RP00026,programme,CIVIL engineering,Programme synonym/typo/case/whitespace,Mapped to 'Civil Engineering',repair
+student_year_raw,27,26RP00027,level,L6,Non-numeric level text,Parsed as 6,repair
+student_year_raw,28,26RP00028,level,Level 6,Non-numeric level text,Parsed as 6,repair
+student_year_raw,29,26RP00029,level,six,Non-numeric level text,Parsed as 6,repair
+student_year_raw,30,26RP00030,gender,Female,Inconsistent/unknown gender code,Standardised to 'F' (excluded from model inputs),flag
+student_year_raw,31,26RP00031,gender,male,Inconsistent/unknown gender code,Standardised to 'M' (excluded from model inputs),flag
+student_year_raw,32,26RP00032,gender,X,Inconsistent/unknown gender code,Standardised to 'U' (excluded from model inputs),flag
+student_year_raw,33,26RP00033,gender,unknown,Inconsistent/unknown gender code,Standardised to 'U' (excluded from model inputs),flag
+student_year_raw,16,26RP00016,age,-3,Impossible age,Set to NULL (age is not a model input),flag
+student_year_raw,17,26RP00017,age,150,Impossible age,Set to NULL (age is not a model input),flag
+student_year_raw,18,26RP00018,admission_date,2024-02-30,Impossible calendar date,Set to NULL (not a model input),flag
+student_year_raw,19,26RP00019,admission_date,31/12/2024,Non-ISO date format,Parsed as 2024-12-31,repair
+student_year_raw,20,26RP00020,admission_date,12-31-2024,Non-ISO date format,Parsed as 2024-12-31,repair
+student_year_raw,21,26RP00021,admission_date,2027-01-04,Admission after the academic year,Set to NULL (not a model input),flag
+student_year_raw,50,26RP00050,fees_balance_rwf,"RWF 250,000",Currency text / negative / placeholder fees,Standardised or NULL (sensitive: never a model input),flag
+student_year_raw,51,26RP00051,fees_balance_rwf,-5000,Currency text / negative / placeholder fees,Standardised or NULL (sensitive: never a model input),flag
+student_year_raw,59,26RP00059,fees_balance_rwf,?,Currency text / negative / placeholder fees,Standardised or NULL (sensitive: never a model input),flag
+student_year_raw,2,26RP00002,semester_1_avg,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,7,26RP00007,semester_1_avg,seventy,Number written as text,Parsed as 70,repair
+student_year_raw,4,26RP00004,semester_2_avg,N/A,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,44,26RP00044,semester_2_avg,62.50%,Percent suffix,Parsed as 62.5,repair
+student_year_raw,82,26RP00082,semester_2_avg,,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,94,26RP00094,semester_2_avg,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,119,26RP00119,semester_2_avg,Unknown,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,143,26RP00143,semester_2_avg,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,202,26RP00202,semester_2_avg,Unknown,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,243,26RP00243,semester_2_avg,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,297,26RP00297,semester_2_avg,,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,3,26RP00003,annual_avg,,Missing annual average,Recomputed from semester averages where both valid,repair
+student_year_raw,5,26RP00005,annual_avg,?,Missing annual average,Recomputed from semester averages where both valid,repair
+student_year_raw,6,26RP00006,annual_avg,"88,5",Decimal comma,Parsed as 88.5,repair
+student_year_raw,45,26RP00045,annual_avg,1e2,Unparseable annual average (e.g. 1e2),Ignored; recomputed from semester averages,repair
+student_year_raw,15,26RP00015,registered_credits,12O,Letter O instead of zero,Repaired to 120 from registered_modules x 12 credits,repair
+student_year_raw,1,26RP00001,attendance,92%,Percent suffix,Parsed as 92,repair
+student_year_raw,5,26RP00005,attendance,- ,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,6,26RP00006,attendance,"75,0%",Percent suffix,Parsed as 75,repair
+student_year_raw,10,26RP00010,attendance,145%,Percent suffix,Parsed as 145,repair
+student_year_raw,57,26RP00057,attendance,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,101,26RP00101,attendance,n/a,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,122,26RP00122,attendance,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,123,26RP00123,attendance,n/a,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,178,26RP00178,attendance,nan,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,206,26RP00206,attendance,n/a,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,262,26RP00262,attendance,  ,Missing/placeholder value,Left NULL; imputed only inside training folds (flagged),impute
+student_year_raw,49,26RP00049,reassessment_modules,twice,Number written as text,Parsed as 2,repair
+student_year_raw,48,26RP00048,previous_repeats,none,Number written as text,Parsed as 0,repair
+student_year_raw,8,26RP00008,semester_2_avg,105,"Impossible value outside [0, 100]",Quarantined (corrupted official record),quarantine
+student_year_raw,10,26RP00010,attendance,145%,"Impossible value outside [0, 100]",Quarantined (corrupted official record),quarantine
+student_year_raw,11,26RP00011,attendance,-4,"Impossible value outside [0, 100]",Quarantined (corrupted official record),quarantine
+student_year_raw,13,26RP00013,failed_modules,-2,Negative count,Quarantined,quarantine
+student_year_raw,47,26RP00047,previous_repeats,-1,Negative count,Quarantined,quarantine
+student_year_raw,6,26RP00006,annual_avg,"88,5",Annual average contradicts semester averages,Replaced by recomputed 55.75,repair
+student_year_raw,7,26RP00007,annual_avg,61.4,Annual average contradicts semester averages,Replaced by recomputed 67.15,repair
+student_year_raw,9,26RP00009,annual_avg,-12,Annual average contradicts semester averages,Replaced by recomputed 48.70,repair
+student_year_raw,43,26RP00043,annual_avg,71.2,Annual average contradicts semester averages,Replaced by recomputed 74.85,repair
+student_year_raw,44,26RP00044,annual_avg,68.7,Annual average contradicts semester averages,Replaced by recomputed 67.65,repair
+student_year_raw,46,26RP00046,annual_avg,9999,Annual average contradicts semester averages,Replaced by recomputed 65.90,repair
+student_year_raw,63,26RP00063,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 69.85,repair
+student_year_raw,69,26RP00069,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 55.25,repair
+student_year_raw,85,26RP00085,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 68.30,repair
+student_year_raw,110,26RP00110,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 62.10,repair
+student_year_raw,186,26RP00186,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 78.10,repair
+student_year_raw,226,26RP00226,annual_avg,95.0,Annual average contradicts semester averages,Replaced by recomputed 47.55,repair
+student_year_raw,362,26RP00086,annual_avg,99.9,Annual average contradicts semester averages,Replaced by recomputed 80.30,repair
+student_year_raw,12,26RP00012,module/credit totals,,Contradictory totals: passed+failed != registered_modules,Quarantined (do not force a label),quarantine
+student_year_raw,14,26RP00014,module/credit totals,,Contradictory totals: earned_credits > registered_credits,Quarantined (do not force a label),quarantine
+student_year_raw,12,26RP00012,module/credit totals,,Contradictory totals: earned_credits != passed_modules x 12,Quarantined (do not force a label),quarantine
+student_year_raw,13,26RP00013,module/credit totals,,Contradictory totals: earned_credits != passed_modules x 12,Quarantined (do not force a label),quarantine
+student_year_raw,14,26RP00014,module/credit totals,,Contradictory totals: earned_credits != passed_modules x 12,Quarantined (do not force a label),quarantine
+student_year_raw,15,26RP00015,module/credit totals,,Contradictory totals: earned_credits != passed_modules x 12,Quarantined (do not force a label),quarantine
+student_year_raw,12,26RP00012,module/credit totals,,Contradictory totals: registered_credits != registered_modules x 12,Quarantined (do not force a label),quarantine
+student_year_raw,13,26RP00013,module/credit totals,,Contradictory totals: core_modules_failed > failed_modules,Quarantined (do not force a label),quarantine
+student_year_raw,12,26RP00012,module/credit totals,,Contradictory totals: registered_modules == 0,Quarantined (do not force a label),quarantine
+student_year_raw,34,26RP00034,promotion_decision,promoted,Label case/spelling variant,Normalised to PROMOTED,repair
+student_year_raw,35,26RP00035,promotion_decision,Promote,Label case/spelling variant,Normalised to PROMOTED,repair
+student_year_raw,36,26RP00036,promotion_decision,PASS,Missing/unknown/ambiguous label (e.g. PASS),Excluded from supervised learning (label never invented),quarantine
+student_year_raw,37,26RP00037,promotion_decision,review ,Label case/spelling variant,Normalised to REVIEW,repair
+student_year_raw,38,26RP00038,promotion_decision,UNKNOWN,Missing/unknown/ambiguous label (e.g. PASS),Excluded from supervised learning (label never invented),quarantine
+student_year_raw,22,26RP00022,decision_recorded_at,2025-01-01,Decision recorded before final assessments,Quarantined (label not based on this year's results),quarantine
+student_year_raw,58,26RP00058,source_system,nan,Missing source system,Set to 'UNKNOWN' (lineage only),flag
+student_year_raw,361,26RP00075,business key,,Exact duplicate student-year row (after trimming),Removed; kept raw_id 75,quarantine
+student_year_raw,362,26RP00086,business key,,"Conflicting duplicate student-year row (same label, inconsistent annual average)",Removed; kept internally consistent raw_id 86,quarantine
+student_year_raw,363,26RP00097,business key,,Exact duplicate student-year row (after trimming),Removed; kept raw_id 97,quarantine
+student_year_raw,364,26RP00151,business key,,Exact duplicate student-year row (after trimming),Removed; kept raw_id 151,quarantine
+module_result_raw,20,,student_id,UNKNOWN-ID,Missing/malformed student identifier,Quarantined,quarantine
+module_result_raw,21,,student_id,nan,Missing/malformed student identifier,Quarantined,quarantine
+module_result_raw,154,26RP00052,student_id,26RP00052,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,155,26RP00052,student_id,26RP00052,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,156,26RP00052,student_id,26RP00052,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,157,26RP00053,student_id,26RP00053,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,158,26RP00053,student_id,26RP00053,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,159,26RP00053,student_id,26RP00053,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,160,26RP00054,student_id,26RP00054,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,161,26RP00054,student_id,26RP00054,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,162,26RP00054,student_id,26RP00054,Orphan record (student not in clean roster),Quarantined,quarantine
+module_result_raw,13,26RP00005,module_code, itlml801 ,Module code case/whitespace,Normalised to ITLML801,repair
+module_result_raw,14,26RP00005,module_name,Machine Learnng,Module name typo,Set to 'Mobile Application Development',repair
+module_result_raw,28,26RP00010,module_code,,Missing module code,Recovered 'ITLML801' from the module-name dictionary,repair
+module_result_raw,22,26RP00008,attempt_number,first,Attempt written as text,Parsed as 1,repair
+module_result_raw,23,26RP00008,attempt_number,0,Invalid attempt number (must be >= 1),Quarantined,quarantine
+module_result_raw,1,26RP00001,cat_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,4,26RP00002,cat_score,45,"Mark outside [0, 40]",Quarantined,quarantine
+module_result_raw,9,26RP00003,cat_score,30/40,Score written as fraction of 40,Parsed as 30,repair
+module_result_raw,2,26RP00001,exam_score,,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,5,26RP00002,exam_score,65,"Mark outside [0, 60]",Quarantined,quarantine
+module_result_raw,26,26RP00009,exam_score,absent,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,91,26RP00031,exam_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,213,26RP00071,exam_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,421,26RP00141,exam_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,591,26RP00197,exam_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,801,26RP00267,exam_score,nan,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,3,26RP00001,final_score,N/A,Missing official mark,Quarantined: official marks are never imputed,quarantine
+module_result_raw,6,26RP00002,final_score,-5,"Mark outside [0, 100]",Quarantined,quarantine
+module_result_raw,7,26RP00003,final_score,102,"Mark outside [0, 100]",Quarantined,quarantine
+module_result_raw,8,26RP00003,final_score,"65,5",Decimal comma / percent,Parsed as 65.5,repair
+module_result_raw,4,26RP00002,final_score,73.0,Final score inconsistent with CAT + exam (89.3),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,5,26RP00002,final_score,85.8,Final score inconsistent with CAT + exam (99.1),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,8,26RP00003,final_score,"65,5",Final score inconsistent with CAT + exam (62.5),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,9,26RP00003,final_score,72.5,Final score inconsistent with CAT + exam (68.7),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,24,26RP00008,final_score,99,Final score inconsistent with CAT + exam (39.5),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,25,26RP00009,final_score,20,Final score inconsistent with CAT + exam (73.2),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,27,26RP00009,final_score,41.7,Final score inconsistent with CAT + exam (50.4),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,71,26RP00024,final_score,92,Final score inconsistent with CAT + exam (27.2),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,74,26RP00025,final_score,92,Final score inconsistent with CAT + exam (62.3),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,96,26RP00032,final_score,92,Final score inconsistent with CAT + exam (49.6),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,121,26RP00041,final_score,92,Final score inconsistent with CAT + exam (64.3),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,202,26RP00068,final_score,92,Final score inconsistent with CAT + exam (53.1),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,291,26RP00097,final_score,92,Final score inconsistent with CAT + exam (43.4),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,403,26RP00135,final_score,92,Final score inconsistent with CAT + exam (47.8),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,651,26RP00217,final_score,92,Final score inconsistent with CAT + exam (57.2),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,1082,26RP00031,final_score,7,Final score inconsistent with CAT + exam (76.3),Quarantined until verified against the mark sheet,quarantine
+module_result_raw,15,26RP00005,credits,twelve,Credits written as text,Parsed as 12,repair
+module_result_raw,16,26RP00006,credits,-12,Invalid credit count,Quarantined,quarantine
+module_result_raw,17,26RP00006,credits,999,Invalid credit count,Quarantined,quarantine
+module_result_raw,10,26RP00004,module_result,Passed,Result label variant,Normalised to PASS,repair
+module_result_raw,11,26RP00004,module_result,P,Result label variant,Normalised to PASS,repair
+module_result_raw,12,26RP00004,module_result,FAIL ,Result label variant,Normalised to FAIL,repair
+module_result_raw,12,26RP00004,module_result,FAIL ,PASS/FAIL contradicts final score,Quarantined,quarantine
+module_result_raw,1081,26RP00030,business key,,Exact duplicate module attempt,Removed; kept raw_id 88,quarantine
+module_result_raw,1082,26RP00031,business key,,Conflicting duplicate module attempt,Removed; kept raw_id 92,quarantine
+module_result_raw,1083,26RP00102,business key,,Exact duplicate module attempt,Removed; kept raw_id 306,quarantine

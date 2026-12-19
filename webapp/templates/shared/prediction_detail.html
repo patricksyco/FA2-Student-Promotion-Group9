@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Prediction {{ p.id }}{% endblock %}
+{% block content %}
+<h1>Prediction #{{ p.id }} - {{ p.student_no }} {{ p.full_name }}</h1>
+<div class="grid2">
+<section class="card"><h2>Advisory output</h2>
+<dl class="kv"><dt>Status</dt><dd>{{ badge(p.status) }} {% if p.stale_reason %}<small>{{ p.stale_reason }}</small>{% endif %}</dd>
+<dt>Predicted historical label</dt><dd><strong>{{ p.predicted_label }}</strong></dd>
+<dt>Scores</dt><dd>PROMOTED {{ '%.3f'|format(p.score_promoted) }} | REPEAT {{ '%.3f'|format(p.score_repeat) }} | REVIEW {{ '%.3f'|format(p.score_review) }}</dd>
+<dt>Recommended action</dt><dd>{{ p.snapshot.action }}</dd>
+<dt>Model</dt><dd>{{ p.model_algorithm }} v{{ p.model_version }} <small><code>{{ p.model_sha256[:16] }}...</code></small></dd>
+<dt>Input hash</dt><dd><code>{{ p.input_hash[:24] }}...</code></dd>
+<dt>Run by / at</dt><dd>{{ p.run_by_name }} - {{ p.run_at }}</dd>
+<dt>Confirmed by</dt><dd>{{ p.confirmed_by_name or '-' }} {{ p.confirmed_at or '' }}</dd></dl>
+<p class="note">Scores are relative model scores, not calibrated probabilities. This is not an academic decision.</p></section>
+<section class="card"><h2>Input snapshot used</h2>
+<table><tbody>{% for k, v in p.snapshot.inputs.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+{% for k, v in (p.snapshot.engineered or {}).items() %}<tr><th>{{ k }} <small>(engineered)</small></th><td>{{ v }}</td></tr>{% endfor %}</tbody></table></section>
+</div>
+<section class="card"><h2>Module marks in the snapshot</h2><div class="tablewrap"><table><thead><tr><th>Module</th><th>Sem.</th><th>Credits</th><th>Core</th><th>CAT</th><th>SA</th><th>Final</th></tr></thead><tbody>
+{% for m in p.snapshot.modules %}<tr><td>{{ m.code }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td><td>{{ 'yes' if m.is_core else 'no' }}</td><td>{{ m.cat_score }}</td><td>{{ m.exam_score }}</td><td>{{ m.final_score }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card"><h2>Review trail</h2><div class="tablewrap"><table><thead><tr><th>When</th><th>Reviewer</th><th>Role</th><th>Action</th><th>Note</th></tr></thead><tbody>
+{% for r in reviews %}<tr><td>{{ r.created_at }}</td><td>{{ r.full_name }}</td><td>{{ r.reviewer_role }}</td><td>{{ r.action }}</td><td>{{ r.note }}</td></tr>
+{% else %}<tr><td colspan="5">No reviews yet.</td></tr>{% endfor %}</tbody></table></div>
+{% if decision %}<p class="flash success">Official decision: <strong>{{ decision.official_outcome }}</strong> - {{ decision.justification }} (published {{ decision.approved_at }})</p>{% endif %}</section>
+{% endblock %}

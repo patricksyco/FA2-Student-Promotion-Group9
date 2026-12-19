@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import stat %}{% block title %}Registrar{% endblock %}
+{% block content %}
+<h1>Registrar / Academic Officer dashboard</h1>
+<div class="stats">
+{{ stat("Student records", stats.students, url_for('registrar.students')) }}
+{{ stat("Validated year summaries", stats.summaries, url_for('registrar.students')) }}
+{{ stat("HoD-forwarded marks", stats.forwarded, url_for('shared.forwarded')) }}
+{{ stat("Predictions to confirm", stats.to_confirm, url_for('registrar.confirmations')) }}
+{{ stat("Returned predictions", stats.returned, url_for('registrar.confirmations')) }}
+</div>
+<section class="card"><h2>Your responsibilities</h2><ol>
+<li>Create student records and maintain the validated year summary (attendance, reassessments, previous repeats) from official evidence.</li>
+<li>Check rosters and HoD-forwarded CAT/SA marks.</li>
+<li>Run the advisory model for one student or a batch - incomplete records are skipped with reasons.</li>
+<li>Check regulations and confirm or return each recommendation with verification evidence. You cannot approve or publish.</li></ol></section>
+{% endblock %}

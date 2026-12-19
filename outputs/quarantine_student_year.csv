@@ -1,0 +1,19 @@
+raw_id,student_id,academic_year,academic_year_start,programme,level,gender,age,admission_date,fees_balance_rwf,semester_1_avg,semester_2_avg,registered_modules,passed_modules,failed_modules,registered_credits,earned_credits,attendance,core_modules_failed,reassessment_modules,previous_repeats,annual_avg_reported,annual_avg_recomputed,annual_avg_contradiction,promotion_decision,decision_recorded_at,source_system,ingestion_batch,missing_predictors,quarantine_reasons
+8,26RP00008,2025/2026,2025,Mechanical Engineering,5.0,F,30.0,2024-02-19,0.0,50.1,105.0,10.0,9.0,1.0,120.0,108.0,88.9,1.0,1.0,2.0,62.2,,0,PROMOTED,2026-07-12,LMS,B03,,out_of_range_semester_2_avg
+10,26RP00010,2025/2026,2025,Information Technology,5.0,F,22.0,2024-06-20,0.0,79.5,53.6,10.0,9.0,1.0,120.0,108.0,145.0,0.0,1.0,2.0,66.5,66.55,0,PROMOTED,2026-07-23,ExcelImport,B01,,out_of_range_attendance
+11,26RP00011,2025/2026,2025,Software Engineering,7.0,M,26.0,2024-11-08,0.0,62.7,53.4,10.0,9.0,1.0,120.0,108.0,-4.0,1.0,1.0,2.0,58.0,58.05,0,PROMOTED,2026-07-18,LMS,B02,,out_of_range_attendance
+12,26RP00012,2025/2026,2025,Software Engineering,6.0,F,33.0,2024-09-26,0.0,65.0,80.5,0.0,8.0,0.0,120.0,120.0,67.0,0.0,0.0,0.0,72.8,72.75,0,PROMOTED,2026-07-24,ExcelImport,B02,,contradictory_totals
+13,26RP00013,2025/2026,2025,Civil Engineering,5.0,F,19.0,2024-12-06,250000.0,63.1,67.0,10.0,12.0,-2.0,120.0,108.0,75.8,1.0,1.0,0.0,65.0,65.05,0,PROMOTED,2026-07-20,LMS,B02,,negative_failed_modules;contradictory_totals
+14,26RP00014,2025/2026,2025,Software Engineering,6.0,M,18.0,2024-10-12,0.0,45.6,43.4,10.0,6.0,4.0,120.0,144.0,77.1,0.0,0.0,2.0,44.5,44.5,0,REPEAT,2026-07-10,SIS,B01,,contradictory_totals
+15,26RP00015,2025/2026,2025,Mechanical Engineering,5.0,M,26.0,2024-01-20,0.0,47.2,27.9,10.0,5.0,5.0,120.0,72.0,57.5,1.0,2.0,0.0,37.5,37.55,0,REPEAT,2026-07-25,LMS,B03,,contradictory_totals
+22,26RP00022,2025/2026,2025,Mechanical Engineering,5.0,F,28.0,2024-12-17,250000.0,59.2,72.6,10.0,9.0,1.0,120.0,108.0,59.0,1.0,1.0,0.0,65.9,65.9,0,PROMOTED,2025-01-01,SIS,B01,,decision_before_assessment
+36,26RP00036,2025/2026,2025,Software Engineering,7.0,M,33.0,2024-11-16,100000.0,58.9,74.1,10.0,9.0,1.0,120.0,108.0,65.8,0.0,0.0,0.0,66.5,66.5,0,,2026-07-23,SIS,B03,,invalid_label
+38,26RP00038,2025/2026,2025,Electrical Engineering,6.0,M,32.0,2024-09-24,250000.0,86.6,93.4,10.0,10.0,0.0,120.0,120.0,65.5,0.0,0.0,2.0,90.0,90.0,0,,2026-07-10,ExcelImport,B02,,invalid_label
+47,26RP00047,2025/2026,2025,Electrical Engineering,6.0,F,33.0,2024-12-06,0.0,81.5,47.0,10.0,9.0,1.0,120.0,108.0,92.2,0.0,1.0,-1.0,64.2,64.25,0,PROMOTED,2026-07-22,ExcelImport,B03,,negative_previous_repeats
+52,,2025/2026,2025,Electrical Engineering,6.0,M,20.0,2024-03-26,0.0,48.1,74.1,10.0,9.0,1.0,120.0,108.0,84.0,1.0,1.0,1.0,61.1,61.1,0,PROMOTED,2026-07-17,ExcelImport,B03,,missing_student_id
+53,,2025/2026,2025,Electrical Engineering,5.0,F,25.0,2024-01-06,50000.0,68.1,75.3,10.0,10.0,0.0,120.0,120.0,80.1,0.0,0.0,0.0,71.7,71.7,0,PROMOTED,2026-07-18,ExcelImport,B02,,missing_student_id
+54,,2025/2026,2025,Electrical Engineering,5.0,M,32.0,2024-09-24,0.0,56.6,67.8,10.0,9.0,1.0,120.0,108.0,57.1,0.0,1.0,0.0,62.2,62.2,0,PROMOTED,2026-07-12,SIS,B02,,malformed_student_id
+361,26RP00075,2025/2026,2025,Mechanical Engineering,5.0,F,28.0,2024-07-13,0.0,80.5,69.6,10.0,10.0,0.0,120.0,120.0,77.0,0.0,0.0,2.0,75.0,75.05,0,PROMOTED,2026-07-10,SIS,B02,,exact_duplicate
+362,26RP00086,2025/2026,2025,Information Technology,7.0,F,28.0,2024-10-07,100000.0,93.8,66.8,10.0,10.0,0.0,120.0,120.0,80.5,0.0,0.0,1.0,99.9,80.3,1,PROMOTED,2026-07-25,LMS,B03,,conflicting_duplicate
+363,26RP00097,2025/2026,2025,Electrical Engineering,5.0,M,29.0,2024-04-07,250000.0,40.7,61.1,10.0,8.0,2.0,120.0,96.0,57.5,1.0,2.0,1.0,50.9,50.9,0,REVIEW,2026-07-12,LMS,B03,,exact_duplicate
+364,26RP00151,2025/2026,2025,Information Technology,5.0,M,20.0,2024-02-05,100000.0,58.5,60.4,10.0,9.0,1.0,120.0,108.0,90.5,0.0,0.0,1.0,59.5,59.45,0,PROMOTED,2026-07-16,LMS,B02,,exact_duplicate

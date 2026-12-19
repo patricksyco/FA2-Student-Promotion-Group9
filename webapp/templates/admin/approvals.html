@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, badge %}{% block title %}Approvals{% endblock %}
+{% block content %}
+<h1>Approve and publish official decisions</h1>
+<p class="note">Only <strong>Registrar-confirmed</strong> predictions can be approved. The official outcome may differ from the model's
+advisory label; a regulation/decision justification is mandatory. Approving publishes the marks and the decision to that student only.</p>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>#</th><th>Student</th><th>Advisory label</th><th>Scores P/Rp/Rv</th><th>Status</th><th>Registrar evidence</th><th>Decision</th></tr></thead><tbody>
+{% for p in rows %}<tr>
+<td><a href="{{ url_for('shared.prediction_detail', pid=p.id) }}">{{ p.id }}</a></td><td>{{ p.student_no }}<br><small>{{ p.full_name }}</small></td>
+<td>{{ p.predicted_label }}</td><td>{{ '%.2f'|format(p.score_promoted) }} / {{ '%.2f'|format(p.score_repeat) }} / {{ '%.2f'|format(p.score_review) }}</td>
+<td>{{ badge(p.status) }}{% if p.confirmed_by_name %}<br><small>by {{ p.confirmed_by_name }} {{ p.confirmed_at }}</small>{% endif %}</td>
+<td><small>{{ p.registrar_note or '-' }}</small></td>
+<td>
+<form method="post" action="{{ url_for('admin.decide', pid=p.id) }}" class="stack">{{ csrf() }}
+  <label for="o{{ p.id }}">Official outcome</label>
+  <select id="o{{ p.id }}" name="official_outcome">{% for o in outcomes %}<option {{ 'selected' if o==p.predicted_label }}>{{ o }}</option>{% endfor %}</select>
+  <label for="n{{ p.id }}">Regulation / decision justification</label>
+  <textarea id="n{{ p.id }}" name="note" rows="2" minlength="10" required></textarea>
+  <div class="row"><button class="btn small" name="action" value="approve">Approve &amp; publish</button>
+  <button class="btn small ghost" name="action" value="return">Return to Registrar</button></div>
+  {% if p.status != 'CONFIRMED' %}<small class="warn">Not yet confirmed by the Registrar - approval will be refused.</small>{% endif %}
+</form></td></tr>
+{% else %}<tr><td colspan="7">Nothing is waiting for approval.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card"><h2>Published decisions</h2><div class="tablewrap"><table><thead><tr><th>Student</th><th>Year</th><th>Official outcome</th><th>Justification</th><th>Approved by</th><th>When</th></tr></thead><tbody>
+{% for d in decisions %}<tr><td>{{ d.student_no }} {{ d.full_name }}</td><td>{{ d.academic_year }}</td><td><strong>{{ d.official_outcome }}</strong></td><td>{{ d.justification }}</td><td>{{ d.approved_by_name }}</td><td>{{ d.approved_at }}</td></tr>
+{% else %}<tr><td colspan="6">No decisions published yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

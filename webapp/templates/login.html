@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Sign in</h1>
+  <p class="muted">Use the account issued by the System Administrator or Registrar.</p>
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Username</label><input id="username" name="username" required maxlength="40" autofocus>
+    <label for="password">Password</label><input id="password" name="password" type="password" required>
+    <button class="btn">Sign in</button>
+  </form>
+  <p class="note">This system gives <strong>advisory</strong> promotion recommendations. It never promotes students automatically.</p>
+</section>
+{% endblock %}

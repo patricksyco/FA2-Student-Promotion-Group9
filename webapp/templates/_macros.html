@@ -1,0 +1,11 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro pager(pg, endpoint) %}
+{% if pg.pages > 1 %}<nav class="pager" aria-label="Pagination">
+  {% set args = request.args.to_dict() %}
+  {% if pg.page > 1 %}{% set _ = args.update({'page': pg.page - 1}) %}<a href="{{ url_for(endpoint, **args) }}">&laquo; Previous</a>{% endif %}
+  <span>Page {{ pg.page }} of {{ pg.pages }} ({{ pg.total }} rows)</span>
+  {% if pg.page < pg.pages %}{% set _ = args.update({'page': pg.page + 1}) %}<a href="{{ url_for(endpoint, **args) }}">Next &raquo;</a>{% endif %}
+</nav>{% else %}<p class="muted">{{ pg.total }} row(s)</p>{% endif %}
+{% endmacro %}
+{% macro badge(s) %}<span class="badge b-{{ (s or 'NONE')|lower }}">{{ s or 'NO MARKS' }}</span>{% endmacro %}
+{% macro stat(label, value, href=None) %}<div class="stat">{% if href %}<a href="{{ href }}">{% endif %}<strong>{{ value }}</strong><span>{{ label }}</span>{% if href %}</a>{% endif %}</div>{% endmacro %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Module registration{% endblock %}
+{% block content %}
+<h1>Module registration</h1>
+<p>Modules offered for {{ st.programme }}, Level {{ st.level }}, {{ st.academic_year }}. Register once for each module; you must
+register for <strong>all compulsory modules</strong> before a promotion decision can be considered.</p>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Module</th><th>Semester</th><th>Credits</th><th>Type</th><th>Lecturer</th><th></th></tr></thead><tbody>
+{% for m in mods %}<tr><td>{{ m.code }} - {{ m.title }}</td><td>{{ m.semester }}</td><td>{{ m.credits }}</td><td>{{ 'compulsory' if m.is_compulsory else 'elective' }}{{ ', core' if m.is_core }}</td><td>{{ m.lecturer }}</td>
+<td>{% if m.registered %}<span class="badge b-forwarded">REGISTERED</span>{% else %}
+<form method="post" action="{{ url_for('student.register', mid=m.id) }}">{{ csrf() }}<button class="btn small">Register</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No modules are open for your programme/level/year yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
